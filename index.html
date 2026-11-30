@@ -252,6 +252,10 @@
   <div class="card" onclick="openPanel('grocery')">
     <div class="icon">🛒</div><div class="name">买菜清单</div><div class="desc">家庭共享购物车</div>
   </div>
+  <!-- 新功能：智能菜谱 -->
+  <div class="card" onclick="openPanel('recipe')">
+    <div class="icon">🍳</div><div class="name">智能菜谱</div><div class="desc">程序员做菜指南</div>
+  </div>
   <!-- 发票（变为单列，因为多了一个） -->
   <div class="card" onclick="openPanel('invoice')">
     <div class="icon">🧾</div><div class="name">发票</div><div class="desc">生成并导出 PDF</div>
@@ -326,6 +330,32 @@
   <input id="todoPhoto" type="file" accept="image/*" capture="environment" style="padding:8px;">
   <button class="btn" onclick="addTodo()">添加待办</button>
   <div id="todoList" style="margin-top:18px;"></div>
+</section>
+
+<!-- 智能菜谱 -->
+<section class="panel" id="panel-recipe">
+  <div class="back" onclick="closePanel()">← 返回</div>
+  <h2>🍳 智能菜谱</h2>
+  
+  <div class="item" style="padding: 24px 20px;">
+    <div style="text-align: center; margin-bottom: 20px;">
+      <div style="font-size: 50px; margin-bottom: 10px;">👨‍🍳</div>
+      <h3 style="margin: 0 0 8px; color: var(--blue-4); font-size: 18px;">程序员做菜指南</h3>
+      <p style="font-size: 13px; color: var(--blue-5); opacity: 0.8; line-height: 1.5; margin: 0;">
+        基于 GitHub 开源项目 HowToCook<br>
+        用精确的“程序思维”教你做菜，告别“少许”、“适量”
+      </p>
+    </div>
+
+    <!-- 修改了这里的链接和提示语 -->
+    <a href="https://howtocook.aiursoft.com/Dashboard/Index" target="_blank" class="btn" style="display: block; text-align: center; text-decoration: none; padding: 14px; font-size: 16px; border-radius: 12px; margin-bottom: 12px;">
+      🚀 直接去挑菜
+    </a>
+    
+    <p style="font-size: 12px; color: var(--blue-5); opacity: 0.5; text-align: center; margin: 0;">
+      点击直接进入菜谱列表，不用打字搜索啦
+    </p>
+  </div>
 </section>
 
 <!-- 发票 -->
