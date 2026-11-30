@@ -256,7 +256,11 @@
   <div class="card" onclick="openPanel('recipe')">
     <div class="icon">🍳</div><div class="name">智能菜谱</div><div class="desc">程序员做菜指南</div>
   </div>
-  <!-- 发票（变为单列，因为多了一个） -->
+  <!-- 新功能：低价活动 -->
+  <div class="card" onclick="openPanel('promo')">
+    <div class="icon">🏷️</div><div class="name">低价活动</div><div class="desc">各大超市本周特价</div>
+  </div>
+  <!-- 发票 -->
   <div class="card" onclick="openPanel('invoice')">
     <div class="icon">🧾</div><div class="name">发票</div><div class="desc">生成并导出 PDF</div>
   </div>
@@ -347,7 +351,6 @@
       </p>
     </div>
 
-    <!-- 修改了这里的链接和提示语 -->
     <a href="https://howtocook.aiursoft.com/Dashboard/Index" target="_blank" class="btn" style="display: block; text-align: center; text-decoration: none; padding: 14px; font-size: 16px; border-radius: 12px; margin-bottom: 12px;">
       🚀 直接去挑菜
     </a>
@@ -355,6 +358,60 @@
     <p style="font-size: 12px; color: var(--blue-5); opacity: 0.5; text-align: center; margin: 0;">
       点击直接进入菜谱列表，不用打字搜索啦
     </p>
+  </div>
+</section>
+
+<!-- 低价活动 -->
+<section class="panel" id="panel-promo">
+  <div class="back" onclick="closePanel()">← 返回</div>
+  <h2>🏷️ 各大超市低价活动</h2>
+  
+  <p style="font-size:13px; color:var(--blue-5); opacity:0.8; margin-bottom:20px;">
+    点击下方大按钮，直接查看各家超市最新的特价菜和肉类传单。
+  </p>
+
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <!-- Tiendeo 聚合搜索 -->
+    <a href="https://www.tiendeo.es/valladolid" target="_blank" class="btn" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #1e6fd9, #5fb3ff);">
+      <span style="font-size: 16px;">🔍 聚合比价 (Tiendeo)</span>
+      <span style="font-size: 12px; background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 8px;">看所有超市传单</span>
+    </a>
+
+    <hr style="border: none; border-top: 1px dashed rgba(95,179,255,.3); margin: 4px 0;">
+
+    <!-- 各大超市官方传单 -->
+    <a href="https://supermercadosgadis.es/ofertas/" target="_blank" class="btn ghost" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 16px; border-radius: 14px;">
+      <span style="font-size: 16px;">🛒 Gadis 优惠专区</span>
+      <span style="font-size: 13px; opacity: 0.7;">看本周特价 →</span>
+    </a>
+
+    <a href="https://www.lidl.es/es/folletos" target="_blank" class="btn ghost" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 16px; border-radius: 14px;">
+      <span style="font-size: 16px;">🟡 Lidl 官方传单</span>
+      <span style="font-size: 13px; opacity: 0.7;">看本周特价 →</span>
+    </a>
+
+    <a href="https://www.aldi.es/folletos.html" target="_blank" class="btn ghost" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 16px; border-radius: 14px;">
+      <span style="font-size: 16px;">🔵 Aldi 官方传单</span>
+      <span style="font-size: 13px; opacity: 0.7;">看本周特价 →</span>
+    </a>
+
+    <a href="https://www.carrefour.es/folletos/" target="_blank" class="btn ghost" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 16px; border-radius: 14px;">
+      <span style="font-size: 16px;">🔴 Carrefour 官方传单</span>
+      <span style="font-size: 13px; opacity: 0.7;">看本周特价 →</span>
+    </a>
+
+    <a href="https://www.dia.es/compra-online/folletos" target="_blank" class="btn ghost" style="display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 16px; border-radius: 14px;">
+      <span style="font-size: 16px;">🔵 DIA 官方传单</span>
+      <span style="font-size: 13px; opacity: 0.7;">看本周特价 →</span>
+    </a>
+  </div>
+
+  <div class="item" style="margin-top: 20px; border-color: rgba(255, 215, 0, 0.3); background: rgba(255, 215, 0, 0.05);">
+    <div style="font-size: 13px; color: #ffd700; margin-bottom: 6px; font-weight: bold;">💡 阿姨专属小贴士</div>
+    <div style="font-size: 13px; color: var(--blue-5); line-height: 1.5;">
+      DIA 超市还可以通过 WhatsApp 接收传单哦：<br>
+      添加号码 <strong>+34 643 39 20 34</strong>，发送你的邮编，每周三就能收到啦！
+    </div>
   </div>
 </section>
 
@@ -728,7 +785,7 @@ function shareText(text) {
   }
 }
 
-/* ========== 新增：买菜清单逻辑 ========== */
+/* ========== 买菜清单逻辑 ========== */
 function addGroceryItem(name='', qty=''){
   const wrap = document.createElement('div');
   wrap.className = 'line-item';
@@ -810,7 +867,7 @@ function renderGrocery(){
   }).join('') : '<div class="empty">还没有清单，去添加一份吧！</div>';
 }
 
-/* ========== 停车位 (加了分享) ========== */
+/* ========== 停车位 ========== */
 function recordParking(){
   if(!navigator.geolocation){ toast('这个浏览器不支持定位'); return; }
   toast('正在获取位置…');
@@ -853,7 +910,7 @@ function renderParking(){
     </div>`).join('') : '<div class="empty">还没有停车记录</div>';
 }
 
-/* ========== 笔记 (加了分享) ========== */
+/* ========== 笔记 ========== */
 function addLineItem(name='', qty=''){
   const wrap = document.createElement('div');
   wrap.className = 'line-item';
@@ -939,7 +996,7 @@ function renderMoney(){
     </div>`).join('') : '<div class="empty">还没有记录</div>';
 }
 
-/* ========== 待办 (加了分享) ========== */
+/* ========== 待办 ========== */
 function addTodo(){
   const title = $('todoTitle').value.trim();
   if(!title){ toast('写点要做什么'); return; }
